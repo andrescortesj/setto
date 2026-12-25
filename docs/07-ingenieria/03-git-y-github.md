@@ -93,10 +93,10 @@ La primera línea tiene máximo 72 caracteres, sin punto final. Si hace falta, s
 ### 5.1 Reglas
 
 - Una solicitud resuelve una cosa, con un máximo aproximado de 300 líneas.
-- La revisa y aprueba **un** compañero distinto del autor.
+- La revisa y aprueba **un** compañero distinto del autor. El Integrante 1, como líder técnico, puede integrar las suyas sin aprobación.
 - Las comprobaciones automáticas deben pasar.
 - La revisión se hace en menos de un día hábil.
-- El autor integra después de la aprobación.
+- El autor integra cuando se cumplen la aprobación y las comprobaciones.
 
 | Cambio en | Revisa |
 |---|---|
@@ -145,24 +145,28 @@ La revisión de formato, las pruebas y la compilación corren en paralelo para d
 
 ## 7. Protección del repositorio
 
-- `principal` y `desarrollo` exigen solicitud, una aprobación y comprobaciones en verde. Nadie puede borrarlas ni reescribir su historia.
+- `principal` y `desarrollo` exigen solicitud y comprobaciones en verde a los tres integrantes. Nadie puede borrarlas ni reescribir su historia.
+- Los integrantes 2 y 3 necesitan además una aprobación. El Integrante 1 está exento.
 - Los tres integrantes activan la verificación en dos pasos.
 - Se activan los avisos de Dependabot. Las actualizaciones de seguridad se revisan en cada iteración.
 - Se activa la protección contra publicación de secretos (*push protection*).
 
-### 7.1 Regla de las ramas
+### 7.1 Reglas de las ramas
 
-Se crea en *Settings → Rules → Rulesets → New branch ruleset*:
+Son dos, para que el Integrante 1 quede exento de la aprobación, pero no de las pruebas. Se crean en *Settings → Rules → Rulesets → New ruleset → New branch ruleset*:
 
-| Campo | Valor |
-|---|---|
-| Nombre | `Ramas protegidas` |
-| *Enforcement status* | *Active* |
-| *Target branches* | `principal` y `desarrollo` |
-| *Restrict deletions* | Sí |
-| *Require a pull request before merging* | Sí, con 1 aprobación |
-| *Require status checks to pass* | `ESLint y formato` y `Pruebas unitarias` |
-| *Block force pushes* | Sí |
+| Campo | Regla 1 | Regla 2 |
+|---|---|---|
+| *Ruleset Name* | `Ramas protegidas` | `Aprobación de compañeros` |
+| *Enforcement status* | *Active* | *Active* |
+| *Bypass list* | Vacía | *Repository admin*, con la opción *For pull requests only* |
+| *Target branches* | `principal` y `desarrollo` | `principal` y `desarrollo` |
+| *Restrict deletions* | Sí | No |
+| *Require a pull request before merging* | Sí, con 0 aprobaciones | Sí, con 1 aprobación |
+| *Require status checks to pass* | `ESLint y formato` y `Pruebas unitarias` | No |
+| *Block force pushes* | Sí | No |
+
+El Integrante 1 es el dueño del repositorio y, por eso, el único administrador. Los demás entran como colaboradores.
 
 ### 7.2 Cuidados por ser público
 
