@@ -4,7 +4,7 @@
 
 ## 1. Decisión
 
-**Git** en cada equipo y **GitHub** como repositorio central, en un repositorio privado llamado `setto`. Las historias, el código, la revisión y las pruebas automáticas quedan en el mismo lugar.
+**Git** en cada equipo y **GitHub** como repositorio central, en un repositorio **público** llamado `setto`. Es público porque así GitHub permite proteger las ramas sin costo. Las historias, el código, la revisión y las pruebas automáticas quedan en el mismo lugar.
 
 | | Git local | Repositorio remoto (GitHub) |
 |---|---|---|
@@ -145,9 +145,33 @@ La revisión de formato, las pruebas y la compilación corren en paralelo para d
 
 ## 7. Protección del repositorio
 
-- `principal` y `desarrollo` exigen solicitud, una aprobación y comprobaciones en verde. Si el plan de GitHub no permite reglas de protección en repositorios privados, el equipo las cumple por acuerdo y el Integrante 1 lo vigila.
+- `principal` y `desarrollo` exigen solicitud, una aprobación y comprobaciones en verde. Nadie puede borrarlas ni reescribir su historia.
 - Los tres integrantes activan la verificación en dos pasos.
 - Se activan los avisos de Dependabot. Las actualizaciones de seguridad se revisan en cada iteración.
+- Se activa la protección contra publicación de secretos (*push protection*).
+
+### 7.1 Regla de las ramas
+
+Se crea en *Settings → Rules → Rulesets → New branch ruleset*:
+
+| Campo | Valor |
+|---|---|
+| Nombre | `Ramas protegidas` |
+| *Enforcement status* | *Active* |
+| *Target branches* | `principal` y `desarrollo` |
+| *Restrict deletions* | Sí |
+| *Require a pull request before merging* | Sí, con 1 aprobación |
+| *Require status checks to pass* | `ESLint y formato` y `Pruebas unitarias` |
+| *Block force pushes* | Sí |
+
+### 7.2 Cuidados por ser público
+
+Cualquier persona puede ver el código, la historia, las solicitudes y los *issues*. Por eso:
+
+- Solo se usan datos ficticios, también en capturas, evidencias y *issues*.
+- Cada integrante firma sus commits con el correo privado que ofrece GitHub (`noreply`), no con el personal.
+- Un problema de seguridad se conversa en privado con el equipo, nunca en un *issue*.
+- Público no significa de código abierto. El repositorio no lleva licencia, así que nadie recibe permiso para reutilizar el código.
 
 ## 8. Versiones
 

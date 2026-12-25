@@ -118,7 +118,7 @@ No forman parte del producto.
 |---|---|---|
 | Visual Studio Code | Propietaria gratuita de Microsoft | Ninguna para este uso |
 | Git y MySQL Workbench | GPL 2.0 | Ninguna para este uso |
-| GitHub | Servicio, plan gratuito | Límite mensual de minutos de integración continua |
+| GitHub | Servicio, plan gratuito | El repositorio es público: no se guardan datos reales ni secretos |
 | Postman | Servicio, plan gratuito | Pensado para una persona. Las colecciones se comparten por el repositorio |
 | Figma | Servicio, plan gratuito | Límite de archivos |
 | Docker Desktop | Gratuito para empresas de menos de 250 empleados **y** menos de 10 millones de dólares de ingresos | Nodo Tres cumple. **Altavela no**, porque tiene 320 empleados. En su servidor se usa Docker Engine, que es Apache 2.0 |
@@ -130,7 +130,7 @@ No forman parte del producto.
 
 ### 4.4 Licencia de Setto
 
-Se entrega como **software a la medida con cesión de derechos patrimoniales** a Distribuidora Altavela S.A.S. El repositorio es privado. No se publica como código abierto. El archivo `docs/licencias-terceros.md` se genera antes de la entrega con los avisos de autoría de cada librería.
+Se entrega como **software a la medida con cesión de derechos patrimoniales** a Distribuidora Altavela S.A.S. El repositorio es público, para proteger las ramas sin costo y mostrar el trabajo del equipo, pero no es de código abierto: no tiene licencia de uso para terceros. El archivo `docs/licencias-terceros.md` se genera antes de la entrega con los avisos de autoría de cada librería.
 
 **Por qué es adecuado:** los componentes con licencia permisiva no obligan a abrir el código. MySQL funciona como un servicio separado y no convierte a Setto en una obra derivada.
 
