@@ -1,0 +1,8 @@
+# Todos los archivos de texto usan LF, también en Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+*.mwb binary
+*.jar binary

@@ -1,0 +1,29 @@
+# Librerías: se recuperan con npm install
+node_modules/
+
+# Secretos
+.env
+.env.*
+!.env.ejemplo
+
+# Archivos generados
+cliente/dist/
+cliente/android/**/build/
+cliente/android/.gradle/
+*.apk
+*.aab
+*.jks
+coverage/
+*.log
+pruebas/e2e/resultados/
+
+# Datos de usuarios y copias de seguridad
+servidor/adjuntos/
+*.sql.gz
+*.age
+
+# Propios de cada equipo
+.vscode/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
