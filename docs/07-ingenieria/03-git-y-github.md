@@ -159,7 +159,7 @@ Son dos, para que el Integrante 1 quede exento de la aprobación, pero no de las
 |---|---|---|
 | *Ruleset Name* | `Ramas protegidas` | `Aprobación de compañeros` |
 | *Enforcement status* | *Active* | *Active* |
-| *Bypass list* | Vacía | *Repository admin*, con la opción *For pull requests only* |
+| *Bypass list* | Vacía | *Repository admin*, con la opción *Exempt* |
 | *Target branches* | `principal` y `desarrollo` | `principal` y `desarrollo` |
 | *Restrict deletions* | Sí | No |
 | *Require a pull request before merging* | Sí, con 0 aprobaciones | Sí, con 1 aprobación |
