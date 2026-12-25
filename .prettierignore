@@ -1,0 +1,6 @@
+# Los documentos se escriben a mano
+*.md
+package-lock.json
+cliente/dist/
+cliente/android/
+coverage/
