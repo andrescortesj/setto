@@ -1,0 +1,25 @@
+{
+  "name": "setto",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "cliente",
+    "servidor",
+    "base-datos",
+    "pruebas"
+  ],
+  "scripts": {
+    "desarrollo": "npm run desarrollo --workspace=servidor",
+    "test": "npm test --workspaces --if-present",
+    "revisar": "eslint . && prettier --check .",
+    "formatear": "prettier --write ."
+  },
+  "devDependencies": {
+    "eslint": "~10.17",
+    "prettier": "~3.10"
+  }
+}

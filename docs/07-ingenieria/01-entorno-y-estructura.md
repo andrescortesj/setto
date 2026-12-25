@@ -58,6 +58,7 @@ setto/
 ├── package-lock.json             Versiones exactas instaladas
 ├── eslint.config.js              Reglas de calidad
 ├── .prettierrc.json              Reglas de formato
+├── .prettierignore               Archivos que Prettier no toca
 ├── .gitignore                    Lo que no se guarda en Git
 ├── .gitattributes                Fin de línea uniforme
 ├── .github/
@@ -100,6 +101,7 @@ setto/
 │
 ├── servidor/                     ROL 1 · Negocio
 │   ├── package.json
+│   ├── vitest.config.js          Dónde están las pruebas
 │   ├── .env.ejemplo
 │   └── src/
 │       ├── servidor.js           Enciende la API
@@ -252,6 +254,7 @@ Se definen en el `package.json` de la raíz durante la iteración 0.
 | `EADDRINUSE` | El puerto está ocupado | Cerrar la otra terminal o cambiar `PUERTO` |
 | `ER_ACCESS_DENIED_ERROR` | Usuario o contraseña de MySQL | Revisar `.env` |
 | `ECONNREFUSED 3306` | MySQL está apagado | Iniciar el servicio en Windows |
+| `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` | MySQL está en otro equipo y la conexión no va cifrada. Solo se permite en `localhost` | Configurar una conexión cifrada (TLS). No desactivar la protección |
 | Error de CORS en el navegador | Origen no permitido | Revisar `ORIGENES_PERMITIDOS` |
 | Cambios en `.env` sin efecto | El proceso sigue con valores anteriores | Reiniciar |
 | PowerShell bloquea `npm` | Política de ejecución | Usar la terminal Git Bash o Símbolo del sistema |
